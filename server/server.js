@@ -6,24 +6,28 @@ const helmet = require("helmet");
 const morgan = require("morgan");
 const connectDB = require("./config/db");
 
-// Connect DB AFTER env is loaded
-connectDB();
+const startServer = async () => {
+  await connectDB(); 
 
-const app = express();
+  const app = express();
 
-// Middleware
-app.use(express.json());
-app.use(cors());
-app.use(helmet());
-app.use(morgan("dev"));
+  app.use(express.json());
+  app.use(cors());
+  app.use(helmet());
+  app.use(morgan("dev"));
 
-// Health route
-app.get("/", (req, res) => {
-  res.send("LMS API running...");
-});
+  const authRoutes = require("./routes/authRoutes");
+  app.use("/api/auth", authRoutes);
 
-const PORT = process.env.PORT || 5001;
+  app.get("/", (req, res) => {
+    res.send("LMS API running...");
+  });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+  const PORT = process.env.PORT || 5001;
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+startServer();
