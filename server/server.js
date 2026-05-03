@@ -1,10 +1,13 @@
+require("dotenv").config();
+
 const express = require("express");
-const dotenv = require("dotenv");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
+const connectDB = require("./config/db");
 
-dotenv.config();
+// Connect DB AFTER env is loaded
+connectDB();
 
 const app = express();
 
